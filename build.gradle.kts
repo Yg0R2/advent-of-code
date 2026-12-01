@@ -1,5 +1,5 @@
 plugins {
-    kotlin("jvm") version "1.7.22"
+    kotlin("jvm") version embeddedKotlinVersion
 }
 
 repositories {
@@ -9,15 +9,11 @@ repositories {
 tasks {
     sourceSets {
         main {
-            java.srcDirs("src")
+            kotlin.srcDirs("src")
         }
-    }
-
-    wrapper {
-        gradleVersion = "7.6"
     }
 }
 
 dependencies {
-    implementation("com.fasterxml.jackson.module", "jackson-module-kotlin", "+")
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:+")
 }
