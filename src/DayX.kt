@@ -1,3 +1,6 @@
+import extension.green
+import extension.lightGray
+import extension.yellow
 import utils.Logger
 import utils.readInput
 import java.time.LocalDate
@@ -23,48 +26,77 @@ abstract class DayX<T>(
 
     private val inputName = javaClass.name.replace(".", "/")
 
-
-    fun run() {
-        testPart1ExpectedResults.forEachIndexed { index, expectedResult ->
-            val testName = "test${index.toTestIndexSuffix()}"
-
-            val testInput = readInput("${inputName}_$testName")
-            with(part1(testInput)) {
-                println("$testName part1: $this")
-                check(this == expectedResult)
-            }
-        }
-
-        testPart2ExpectedResults.forEachIndexed { index, expectedResult ->
-            val testName = "test${index.toTestIndexSuffix()}"
-
-            val testInput = readInput("${inputName}_$testName")
-            with(part2(testInput)) {
-                println("$testName part2: $this")
-                check(this == expectedResult)
-            }
-        }
-
-        val input = readInput(inputName)
-        with(part1(input)) {
-            println("part1: $this")
-
-            part1InvalidResults.forEach {
-                check(it != this)
-            }
-        }
-        with(part2(input)) {
-            println("part2: $this")
-
-            part2InvalidResults.forEach {
-                check(it != this)
-            }
-        }
-    }
-
     protected abstract fun part1(input: List<String>): T
 
     protected abstract fun part2(input: List<String>): T
+
+    private fun run() {
+        // --------------------------
+        // Run with TEST data
+        // --------------------------
+        println("Running part1 with TEST data...".yellow())
+        verifyTestResults(this::part1, testPart1ExpectedResults)
+
+        println("Running part2 with TEST data...".yellow())
+        verifyTestResults(this::part2, testPart2ExpectedResults)
+
+        // --------------------------
+        // Run with REAL data
+        // --------------------------
+        println("Running part1 with REAL data...".yellow())
+        verifyResult(this::part1, part1InvalidResults)
+
+        println("Running part2 with REAL data...".yellow())
+        verifyResult(this::part2, part2InvalidResults)
+    }
+
+    private fun verifyResult(
+        actualProvider: (List<String>) -> T,
+        invalidResults: List<T>,
+    ) {
+        val actual = actualProvider(readInput(inputName))
+
+        println("Checking ($inputName input) result: `$actual`".lightGray())
+
+        invalidResults.forEach { invalid ->
+            println("- against invalid result: `$invalid`".lightGray())
+
+            require(actual != invalid) {
+                """
+
+                    Invalid: `$invalid`
+                    Actual : `$actual`
+                """.trimIndent()
+            }
+        }
+
+        println("Test passed!".green())
+        println()
+    }
+
+    private fun verifyTestResults(
+        actualProvider: (List<String>) -> T,
+        expectedResults: List<T>,
+    ) {
+        expectedResults.forEachIndexed { index, expected ->
+            val testFileName = "${inputName}_test${index.toTestIndexSuffix()}"
+
+            val actual = actualProvider(readInput(testFileName))
+
+            println("Checking ($testFileName input) result: `$actual`".lightGray())
+
+            require(actual == expected) {
+                """
+
+                Expected: `$expected`
+                Actual  : `$actual`
+            """.trimIndent()
+            }
+
+            println("Test passed!".green())
+            println()
+        }
+    }
 
     companion object {
         fun runTest(year: Int = LocalDate.now().year, day: Int, vararg args: String) {
@@ -87,7 +119,6 @@ abstract class DayX<T>(
             } else {
                 "${this + 1}"
             }
-
     }
 
 }
