@@ -54,7 +54,7 @@ class Day12 : DayX<Int>(31, 0) {
             val canMoveRange = with(grid.get(currentLocation)) { (this..this + 1) }
 
             val rightLocation = currentLocation.moveRight()
-            if ((rightLocation.column < grid.getColumnSize()) && (grid.get(rightLocation) in canMoveRange)) {
+            if ((rightLocation.x < grid.getSizeX()) && (grid.get(rightLocation) in canMoveRange)) {
                 with(move(grid, rightLocation, newPreviousLocations, endLocation, (stepCount + 1))) {
                     if (size > newPreviousLocations.size) {
                         return this
@@ -63,7 +63,7 @@ class Day12 : DayX<Int>(31, 0) {
             }
 
             val leftLocation = currentLocation.moveLeft()
-            if ((leftLocation.column >= 0) && (grid.get(leftLocation) in canMoveRange)) {
+            if ((leftLocation.x >= 0) && (grid.get(leftLocation) in canMoveRange)) {
                 with(move(grid, leftLocation, newPreviousLocations, endLocation, (stepCount + 1))) {
                     if (size > newPreviousLocations.size) {
                         return this
@@ -72,7 +72,7 @@ class Day12 : DayX<Int>(31, 0) {
             }
 
             val downLocation = currentLocation.moveDown()
-            if ((downLocation.row < grid.getRowSize()) && (grid.get(downLocation) in canMoveRange)) {
+            if ((downLocation.y < grid.getSizeY()) && (grid.get(downLocation) in canMoveRange)) {
                 with(move(grid, downLocation, newPreviousLocations, endLocation, (stepCount + 1))) {
                     if (size > newPreviousLocations.size) {
                         return this
@@ -81,7 +81,7 @@ class Day12 : DayX<Int>(31, 0) {
             }
 
             val upLocation = currentLocation.moveUp()
-            if ((upLocation.row >= 0) && (grid.get(upLocation) in canMoveRange)) {
+            if ((upLocation.y >= 0) && (grid.get(upLocation) in canMoveRange)) {
                 with(move(grid, upLocation, newPreviousLocations, endLocation, (stepCount + 1))) {
                     if (size > newPreviousLocations.size) {
                         return this
